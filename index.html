@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CG Pay - Chhattisgarh Ka Apna Payment App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- SPLASH PAGE -->
+        <div class="page splash active" id="splash">
+            <div class="splash-logo" style="cursor: pointer;" onclick="document.getElementById('login').classList.add('active'); document.getElementById('splash').classList.remove('active'); AppState.currentPage = 'login';">
+                <div class="logo-circle">CG</div>
+                <div class="logo-text">Pay</div>
+            </div>
+            <div class="splash-content">
+                <h1>Chhattisgarh Ka Apna Payment App</h1>
+                <p>Fast. Secure. Simple.</p>
+            </div>
+            <div class="splash-features">
+                <div class="feature-item">
+                    <i class="fas fa-lock"></i>
+                    <span>Secure</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-bolt"></i>
+                    <span>Instant</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>Best Offers</span>
+                </div>
+            </div>
+            <button class="splash-btn" onclick="document.getElementById('login').classList.add('active'); document.getElementById('splash').classList.remove('active'); AppState.currentPage = 'login';">Continue</button>
+        </div>
+
+        <!-- LOGIN PAGE -->
+        <div class="page login" id="login">
+            <div class="header">
+                <button class="header-back" onclick="goToPage('splash')"><i class="fas fa-arrow-left"></i></button>
+                <div class="logo-small">CG</div>
+                <div style="width: 32px;"></div>
+            </div>
+            <div class="content">
+                <h1 class="form-title">Welcome Back!</h1>
+                <p class="form-subtitle">Sign in to continue</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="text" placeholder="Enter mobile number" value="98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label>MPIN/Password</label>
+                        <input type="password" placeholder="Enter your MPIN" value="123456" required>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="loginBtn" onclick="loginUser()">Login</button>
+                </form>
+
+                <div class="text-center">
+                    <a href="#" id="forgotMpinLink" onclick="goToPage('dashboard'); return false;">Forgot MPIN?</a>
+                </div>
+
+                <div class="divider"><span>OR</span></div>
+
+                <button class="btn btn-secondary" id="fingerprintBtn" onclick="goToPage('dashboard'); return false;">
+                    <i class="fas fa-fingerprint"></i> Login with Fingerprint
+                </button>
+
+                <div class="text-center">
+                    New to CG Pay? <a href="#" id="createAccountLink" onclick="goToPage('signup'); return false;">Create Account</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIGNUP PAGE -->
+        <div class="page" id="signup">
+            <div class="header">
+                <button class="header-back" onclick="goToPage('login')"><i class="fas fa-arrow-left"></i></button>
+                <div class="logo-small">CG</div>
+                <div style="width: 32px;"></div>
+            </div>
+            <div class="content">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 50%;"></div>
+                </div>
+
+                <h1 class="form-title">Create Account</h1>
+                <p class="form-subtitle">Join CG Pay today</p>
+                
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Harshal Kurrey" value="Harshal Kurrey" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="text" placeholder="Enter mobile number" value="98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="your@email.com" value="harshal@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Create MPIN (6 Digits)</label>
+                        <input type="password" placeholder="Enter 6 digit MPIN" value="123456" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm MPIN</label>
+                        <input type="password" placeholder="Confirm MPIN" value="123456" required>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" checked>
+                        <label for="terms">I agree to Terms & Conditions and Privacy Policy</label>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="signupBtn" onclick="signupUser()">Create Account</button>
+                </form>
+
+                <div class="text-center">
+                    Already have account? <a href="#" id="signupToLoginLink" onclick="goToPage('login'); return false;">Sign In</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD PAGE -->
+        <div class="page dashboard" id="dashboard">
+            <div class="header">
+                <div class="greeting">
+                    <div class="avatar" id="userAvatar">HK</div>
+                    <div class="greeting-text">
+                        <h2>Good Morning, <span id="userName">Harshal</span>! 👋</h2>
+                        <p id="currentTime">Today, 9:41 AM</p>
+                    </div>
+                </div>
+                <div class="header-icons">
+                    <button class="header-icon" id="notificationBellBtn" onclick="toggleNotificationsBell()"><i class="fas fa-bell"></i></button>
+                    <button class="header-icon" onclick="goToPage('profile')"><i class="fas fa-cog"></i></button>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="balance-card">
+                    <div class="balance-header">
+                        <div class="balance-label">Total Balance</div>
+                        <button class="balance-eye" id="balanceEyeBtn" onclick="toggleBalance()"><i class="fas fa-eye" id="balanceEye"></i></button>
+                    </div>
+                    <div class="balance-amount" id="balanceAmount">₹ 24,580.00</div>
+                    <div class="balance-wallet">CG Pay Wallet</div>
+                    <div class="balance-footer" id="balanceTime">Last updated: Today, 9:41 AM</div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-btn" id="sendMoneyBtn" onclick="goToPage('sendmoney')">
+                        <div class="action-icon">📤</div>
+                        <div class="action-label">Send Money</div>
+                    </button>
+                    <button class="action-btn" id="requestBtn" onclick="showModal('requestModal')">
+                        <div class="action-icon">📥</div>
+                        <div class="action-label">Request</div>
+                    </button>
+                    <button class="action-btn" id="rechargeBtn" onclick="goToPage('billpay')">
+                        <div class="action-icon">📱</div>
+                        <div class="action-label">Recharge</div>
+                    </button>
+                    <button class="action-btn" id="addMoneyBtn" onclick="showModal('addmoneyModal')">
+                        <div class="action-icon">➕</div>
+                        <div class="action-label">Add Money</div>
+                    </button>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card" onclick="goToPage('billpay')">
+                        <div class="service-icon">💡</div>
+                        <div class="service-name">Electricity</div>
+                    </div>
+                    <div class="service-card" onclick="goToPage('billpay')">
+                        <div class="service-icon">🚰</div>
+                        <div class="service-name">Water</div>
+                    </div>
+                    <div class="service-card" onclick="goToPage('billpay')">
+                        <div class="service-icon">📺</div>
+                        <div class="service-name">DTH</div>
+                    </div>
+                    <div class="service-card" onclick="goToPage('billpay')">
+                        <div class="service-icon">🚌</div>
+                        <div class="service-name">Bus Ticket</div>
+                    </div>
+                    <div class="service-card" onclick="goToPage('billpay')">
+                        <div class="service-icon">🎬</div>
+                        <div class="service-name">Movie Ticket</div>
+                    </div>
+                    <div class="service-card" onclick="goToPage('billpay')">
+                        <div class="service-icon">🔄</div>
+                        <div class="service-name">More</div>
+                    </div>
+                </div>
+
+                <div class="offers-banner" id="offersBanner" onclick="showModal('offersModal')">
+                    <p>🎉 Get 10% cashback on first recharge! Use code: CGPAY10</p>
+                </div>
+
+                <div class="section-title">
+                    <span>Recent Transactions</span>
+                    <a href="#" id="seeAllTransactionsLink" class="see-all" onclick="goToPage('history'); return false;">See All</a>
+                </div>
+
+                <div id="recentTransactions">
+                    <div class="transaction-item" onclick="toggleTransactionDetail(this)">
+                        <div class="transaction-left">
+                            <div class="transaction-icon success">✅</div>
+                            <div class="transaction-info">
+                                <div class="transaction-name">Received from Rahul Sharma</div>
+                                <div class="transaction-time">Today 9:15 AM</div>
+                            </div>
+                        </div>
+                        <div class="transaction-amount positive">+₹500</div>
+                    </div>
+                    <div class="transaction-item" onclick="toggleTransactionDetail(this)">
+                        <div class="transaction-left">
+                            <div class="transaction-icon error">🔴</div>
+                            <div class="transaction-info">
+                                <div class="transaction-name">Sent to Priya Verma</div>
+                                <div class="transaction-time">Today 8:30 AM</div>
+                            </div>
+                        </div>
+                        <div class="transaction-amount negative">-₹250</div>
+                    </div>
+                    <div class="transaction-item" onclick="toggleTransactionDetail(this)">
+                        <div class="transaction-left">
+                            <div class="transaction-icon error">🔴</div>
+                            <div class="transaction-info">
+                                <div class="transaction-name">Electricity Bill Paid</div>
+                                <div class="transaction-time">Yesterday</div>
+                            </div>
+                        </div>
+                        <div class="transaction-amount negative">-₹1,200</div>
+                    </div>
+                    <div class="transaction-item" onclick="toggleTransactionDetail(this)">
+                        <div class="transaction-left">
+                            <div class="transaction-icon error">🔴</div>
+                            <div class="transaction-info">
+                                <div class="transaction-name">Jio Recharge</div>
+                                <div class="transaction-time">Yesterday</div>
+                            </div>
+                        </div>
+                        <div class="transaction-amount negative">-₹299</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEND MONEY PAGE -->
+        <div class="page" id="sendmoney">
+            <div class="header">
+                <button class="header-back" onclick="goToPage('dashboard')"><i class="fas fa-arrow-left"></i></button>
+                <div class="header-title">Send Money</div>
+                <div style="width: 32px;"></div>
+            </div>
+
+            <div class="content">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search by name, number, UPI ID">
+                </div>
+
+                <div class="section-title">Recent Contacts</div>
+                <div class="recent-contacts">
+                    <div class="contact-item">
+                        <div class="contact-avatar">R</div>
+                        <div class="contact-name">Rahul</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-avatar" style="background-color: #E55A00;">P</div>
+                        <div class="contact-name">Priya</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-avatar" style="background-color: #00C853;">A</div>
+                        <div class="contact-name">Amit</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-avatar" style="background-color: #FF3B30;">S</div>
+                        <div class="contact-name">Sneha</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-avatar" style="background-color: #FF9800;">V</div>
+                        <div class="contact-name">Vikram</div>
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top: 25px;">Or Enter Manually</div>
+
+                <form id="sendMoneyForm">
+                    <div class="form-group">
+                        <label>Mobile Number / UPI ID</label>
+                        <input type="text" placeholder="Enter mobile or UPI ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="text" placeholder="₹ 0.00" id="amountInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Note / Remarks (Optional)</label>
+                        <textarea placeholder="What's this for?"></textarea>
+                    </div>
+
+                    <div class="amount-pad">
+                        <div class="amount-display" id="amountDisplay">₹ 0</div>
+                    </div>
+
+                    <div class="available-balance">Available Balance: ₹24,580</div>
+
+                    <button type="button" class="btn btn-primary" onclick="proceedToSendMoney()">Proceed to Pay</button>
+                </form>
+
+                <div class="secure-badge">
+                    <i class="fas fa-lock"></i>
+                    <span>256-bit encrypted · Safe & Secure</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR SCAN PAGE -->
+        <div class="page qr-page" id="qrscan">
+            <div class="header">
+                <button class="header-back" onclick="goToPage('dashboard')"><i class="fas fa-arrow-left"></i></button>
+                <div class="header-title">Scan & Pay</div>
+                <div style="width: 32px;"></div>
+            </div>
+
+            <div class="qr-content">
+                <div class="qr-actions">
+                    <button class="qr-action-btn" onclick="toggleFlashlight()"><i class="fas fa-lightbulb"></i></button>
+                    <button class="qr-action-btn" onclick="selectGallery()"><i class="fas fa-image"></i></button>
+                </div>
+
+                <div class="qr-camera-frame">
+                    <div class="qr-frame-corners">
+                        <div class="qr-corner top-left"></div>
+                        <div class="qr-corner top-right"></div>
+                        <div class="qr-corner bottom-left"></div>
+                        <div class="qr-corner bottom-right"></div>
+                    </div>
+                    <div class="qr-scan-line"></div>
+                </div>
+
+                <div class="qr-text">Align QR code within the frame</div>
+
+                <div class="qr-bottom-card">
+                    <div class="qr-divider">Or enter UPI ID manually</div>
+                    <div class="form-group">
+                        <input type="text" placeholder="yourname@bank" style="margin: 0;">
+                    </div>
+                    <button class="btn btn-primary" onclick="proceedToQRPay()" style="margin-top: 12px;">Pay</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BILL PAYMENT PAGE -->
+        <div class="page" id="billpay">
+            <div class="header">
+                <button class="header-back" onclick="goToPage('dashboard')"><i class="fas fa-arrow-left"></i></button>
+                <div class="header-title">Bill Payments</div>
+                <div style="width: 32px;"></div>
+            </div>
+
+            <div class="content">
+                <div class="tab-bar" id="categoryTabs">
+                    <button class="tab active" onclick="filterServices('All', this)">All</button>
+                    <button class="tab" onclick="filterServices('Electricity', this)">Electricity</button>
+                    <button class="tab" onclick="filterServices('Water', this)">Water</button>
+                    <button class="tab" onclick="filterServices('Gas', this)">Gas</button>
+                    <button class="tab" onclick="filterServices('DTH', this)">DTH</button>
+                    <button class="tab" onclick="filterServices('Mobile', this)">Mobile</button>
+                </div>
+
+                <div class="services-grid" id="billServices">
+                    <div class="service-card" onclick="selectBillService('💡 CSPDCL (Electricity)', 1450)">
+                        <div class="service-icon">💡</div>
+                        <div class="service-name">CSPDCL</div>
+                    </div>
+                    <div class="service-card" onclick="selectBillService('🚰 Water Board', 500)">
+                        <div class="service-icon">🚰</div>
+                        <div class="service-name">Water Board</div>
+                    </div>
+                    <div class="service-card" onclick="selectBillService('🍳 Indane Gas', 800)">
+                        <div class="service-icon">🍳</div>
+                        <div class="service-name">Indane Gas</div>
+                    </div>
+                    <div class="service-card" onclick="selectBillService('🍳 HP Gas', 850)">
+                        <div class="service-icon">🍳</div>
+                        <div class="service-name">HP Gas</div>
+                    </div>
+                    <div class="service-card" onclick="selectBillService('📺 Tata Sky', 499)">
+                        <div class="service-icon">📺</div>
+                        <div class="service-name">Tata Sky</div>
+                    </div>
+                    <div class="service-card" onclick="selectBillService('📺 Dish TV', 399)">
+                        <div class="service-icon">📺</div>
+                        <div class="service-name">Dish TV</div>
+                    </div>
+                    <div class="service-card" onclick="selectBillService('📱 Jio', 299)">
+                        <div class="service-icon">📱</div>
+                        <div class="service-name">Jio</div>
+                    </div>
+                    <div class="service-card" onclick="selectBillService('📱 Airtel', 349)">
+                        <div class="service-icon">📱</div>
+                        <div class="service-name">Airtel</div>
+                    </div>
+                    <div class="service-card" onclick="selectBillService('📱 Vi', 329)">
+                        <div class="service-icon">📱</div>
+                        <div class="service-name">Vi</div>
+                    </div>
+                </div>
+
+                <div id="billForm" style="display: none; margin-top: 20px;">
+                    <div class="card">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <div style="font-size: 24px; margin-bottom: 8px;" id="selectedServiceIcon"></div>
+                            <div style="font-size: 14px; font-weight: 600;" id="selectedServiceName"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Consumer Number / Account Number</label>
+                            <input type="text" placeholder="Enter consumer number" value="CG123456789" required>
+                        </div>
+
+                        <div class="bill-info">
+                            <i class="fas fa-info-circle"></i> Bill Due: 25 March 2026
+                        </div>
+
+                        <div class="form-group">
+                            <label>Amount to Pay</label>
+                            <input type="text" id="billAmount" required>
+                        </div>
+
+                        <button type="button" class="btn btn-primary" id="payBillBtn" onclick="payBill()">
+                            Pay <span id="payAmount"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRANSACTION HISTORY PAGE -->
+        <div class="page" id="history">
+            <div class="header">
+                <button class="header-back" onclick="goToPage('dashboard')"><i class="fas fa-arrow-left"></i></button>
+                <div class="header-title">Transaction History</div>
+                <div style="width: 32px;"></div>
+            </div>
+
+            <div class="content">
+                <div class="tab-bar">
+                    <button class="tab active" onclick="filterTransactions('All', this)">All</button>
+                    <button class="tab" onclick="filterTransactions('Sent', this)">Sent</button>
+                    <button class="tab" onclick="filterTransactions('Received', this)">Received</button>
+                    <button class="tab" onclick="filterTransactions('Bills', this)">Bills</button>
+                    <button class="tab" onclick="filterTransactions('Recharge', this)">Recharge</button>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">March 2026</div>
+                    <select style="background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer; font-size: 12px;">
+                        <option>March 2026</option>
+                        <option>February 2026</option>
+                        <option>January 2026</option>
+                    </select>
+                </div>
+
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="summary-label">Total Received</div>
+                        <div class="summary-amount received">₹8,500</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Total Sent</div>
+                        <div class="summary-amount sent">-₹3,250</div>
+                    </div>
+                </div>
+
+                <div class="date-group-title">Today</div>
+                <div class="transaction-detail" onclick="toggleDetail(this)">
+                    <div class="transaction-detail-left">
+                        <div class="transaction-icon success">✅</div>
+                        <div class="transaction-info">
+                            <div class="transaction-name">Received</div>
+                            <div class="transaction-time">Rahul Sharma • 9:15 AM</div>
+                        </div>
+                    </div>
+                    <div class="transaction-detail-right">
+                        <div class="transaction-amount positive">+₹500</div>
+                        <div style="font-size: 10px; color: var(--text-secondary); margin-top: 2px;">UPI</div>
+                    </div>
+                </div>
+                <div class="expandable-content">
+                    <div class="expandable-row">
+                        <span class="expandable-label">Transaction ID:</span>
+                        <span class="expandable-value">TXN001234567</span>
+                    </div>
+                    <div class="expandable-row">
+                        <span class="expandable-label">UPI Ref:</span>
+                        <span class="expandable-value">201234567890</span>
+                    </div>
+                    <div class="expandable-row">
+                        <span class="expandable-label">Status:</span>
+                        <span class="expandable-value">✅ Success</span>
+                    </div>
+                </div>
+
+                <div class="transaction-detail" onclick="toggleDetail(this)">
+                    <div class="transaction-detail-left">
+                        <div class="transaction-icon error">🔴</div>
+                        <div class="transaction-info">
+                            <div class="transaction-name">Sent</div>
+                            <div class="transaction-time">Priya Verma • 8:30 AM</div>
+                        </div>
+                    </div>
+                    <div class="transaction-detail-right">
+                        <div class="transaction-amount negative">-₹250</div>
+                        <div style="font-size: 10px; color: var(--text-secondary); margin-top: 2px;">UPI</div>
+                    </div>
+                </div>
+                <div class="expandable-content">
+                    <div class="expandable-row">
+                        <span class="expandable-label">Transaction ID:</span>
+                        <span class="expandable-value">TXN001234568</span>
+                    </div>
+                    <div class="expandable-row">
+                        <span class="expandable-label">UPI Ref:</span>
+                        <span class="expandable-value">201234567891</span>
+                    </div>
+                    <div class="expandable-row">
+                        <span class="expandable-label">Status:</span>
+                        <span class="expandable-value">✅ Success</span>
+                    </div>
+                </div>
+
+                <div class="date-group-title" style="margin-top: 20px;">Yesterday</div>
+                <div class="transaction-detail" onclick="toggleDetail(this)">
+                    <div class="transaction-detail-left">
+                        <div class="transaction-icon error">🔴</div>
+                        <div class="transaction-info">
+                            <div class="transaction-name">Electricity Bill</div>
+                            <div class="transaction-time">CSPDCL • 6:00 PM</div>
+                        </div>
+                    </div>
+                    <div class="transaction-detail-right">
+                        <div class="transaction-amount negative">-₹1,200</div>
+                        <div style="font-size: 10px; color: var(--text-secondary); margin-top: 2px;">Bill Pay</div>
+                    </div>
+                </div>
+                <div class="expandable-content">
+                    <div class="expandable-row">
+                        <span class="expandable-label">Bill ID:</span>
+                        <span class="expandable-value">CSPDCL001</span>
+                    </div>
+                    <div class="expandable-row">
+                        <span class="expandable-label">Period:</span>
+                        <span class="expandable-value">March 2026</span>
+                    </div>
+                    <div class="expandable-row">
+                        <span class="expandable-label">Status:</span>
+                        <span class="expandable-value">✅ Paid</span>
+                    </div>
+                </div>
+
+                <div class="transaction-detail" onclick="toggleDetail(this)">
+                    <div class="transaction-detail-left">
+                        <div class="transaction-icon error">🔴</div>
+                        <div class="transaction-info">
+                            <div class="transaction-name">Jio Recharge</div>
+                            <div class="transaction-time">9876543210 • 2:00 PM</div>
+                        </div>
+                    </div>
+                    <div class="transaction-detail-right">
+                        <div class="transaction-amount negative">-₹299</div>
+                        <div style="font-size: 10px; color: var(--text-secondary); margin-top: 2px;">Recharge</div>
+                    </div>
+                </div>
+                <div class="expandable-content">
+                    <div class="expandable-row">
+                        <span class="expandable-label">Mobile:</span>
+                        <span class="expandable-value">9876543210</span>
+                    </div>
+                    <div class="expandable-row">
+                        <span class="expandable-label">Plan:</span>
+                        <span class="expandable-value">30 Days Validity</span>
+                    </div>
+                    <div class="expandable-row">
+                        <span class="expandable-label">Status:</span>
+                        <span class="expandable-value">✅ Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div class="page" id="profile">
+            <div class="header">
+                <button class="header-back" onclick="goToPage('dashboard')"><i class="fas fa-arrow-left"></i></button>
+                <div class="header-title">Profile</div>
+                <div style="width: 32px;"></div>
+            </div>
+
+            <div class="content">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">HK</div>
+                    <div class="profile-name" id="profileName">Harshal Kurrey</div>
+                    <div class="profile-info" id="profileMobile">+91 98765 43210</div>
+                    <div class="profile-info" id="profileUPI">harshal@cgpay</div>
+                    <button class="profile-edit-btn" onclick="editProfile()">✏️ Edit Profile</button>
+                </div>
+
+                <!-- Account Section -->
+                <div class="profile-section">
+                    <div class="profile-section-title">Account</div>
+                    <div class="profile-item" onclick="viewPersonalDetails()" style="cursor: pointer;">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-user"></i></div>
+                            <div class="profile-item-text">Personal Details</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                    </div>
+                    <div class="profile-item" onclick="viewBankAccounts()" style="cursor: pointer;">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-university"></i></div>
+                            <div class="profile-item-text">Linked Bank Accounts</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                    </div>
+                    <div class="profile-item" onclick="viewCards()" style="cursor: pointer;">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-credit-card"></i></div>
+                            <div class="profile-item-text">Cards</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                    </div>
+                    <div class="profile-item" onclick="viewAddress()" style="cursor: pointer;">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="profile-item-text">Address</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div class="profile-section">
+                    <div class="profile-section-title">Security</div>
+                    <div class="profile-item" onclick="changeMPIN()" style="cursor: pointer;">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-lock"></i></div>
+                            <div class="profile-item-text">Change MPIN</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-fingerprint"></i></div>
+                            <div class="profile-item-text">Biometric Login</div>
+                        </div>
+                        <div class="toggle-switch active" id="biometricToggle" onclick="toggleBiometric(); toggleSetting(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div class="profile-item-text">Two-Factor Auth</div>
+                        </div>
+                        <div class="toggle-switch active" id="tfaToggle" onclick="toggle2FA(); toggleSetting(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preferences Section -->
+                <div class="profile-section">
+                    <div class="profile-section-title">Preferences</div>
+                    <div class="profile-item">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-bell"></i></div>
+                            <div class="profile-item-text">Notifications</div>
+                        </div>
+                        <div class="toggle-switch active" id="notifToggle" onclick="toggleNotifications(); toggleSetting(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="profile-item" onclick="changeLanguage()" style="cursor: pointer;">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-globe"></i></div>
+                            <div class="profile-item-text">Language: English</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                    </div>
+                    <div class="profile-item" onclick="toggleDarkMode()">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-moon"></i></div>
+                            <div class="profile-item-text">Dark Mode</div>
+                        </div>
+                        <div class="toggle-switch" id="darkModeToggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Section -->
+                <div class="profile-section">
+                    <div class="profile-section-title">Support</div>
+                    <div class="profile-item" onclick="viewHelp()" style="cursor: pointer;">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-question-circle"></i></div>
+                            <div class="profile-item-text">Help & FAQ</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                    </div>
+                    <div class="profile-item" onclick="contactSupport()" style="cursor: pointer;">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-comments"></i></div>
+                            <div class="profile-item-text">Contact Support</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                    </div>
+                    <div class="profile-item" onclick="rateApp()" style="cursor: pointer;">
+                        <div class="profile-item-left">
+                            <div class="profile-item-icon"><i class="fas fa-star"></i></div>
+                            <div class="profile-item-text">Rate CG Pay</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
+                    </div>
+                </div>
+
+                <button class="logout-btn" id="logoutBtn" onclick="logout()">Logout</button>
+                <div class="app-version">CG Pay v1.0.0</div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <div class="bottom-nav" id="bottomNav" style="display: none;">
+            <button class="nav-item active" data-page="dashboard" onclick="goToPage('dashboard'); setActiveNav(this)">
+                <div class="nav-icon">🏠</div>
+                <div style="font-size: 11px;">Home</div>
+            </button>
+            <button class="nav-item" data-page="history" onclick="goToPage('history'); setActiveNav(this)">
+                <div class="nav-icon">📊</div>
+                <div style="font-size: 11px;">History</div>
+            </button>
+            <button class="nav-item" data-page="qrscan" onclick="goToPage('qrscan'); setActiveNav(this)">
+                <div class="nav-icon">📷</div>
+                <div style="font-size: 11px;">Scan</div>
+            </button>
+            <button class="nav-item" data-page="profile" onclick="goToPage('profile'); setActiveNav(this)">
+                <div class="nav-icon">👤</div>
+                <div style="font-size: 11px;">Profile</div>
+            </button>
+        </div>
+
+        <!-- MODALS -->
+        <!-- Cashback Offer Modal -->
+        <div class="modal" id="offersModal" onclick="closeModal('offersModal')">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeModal('offersModal')"><i class="fas fa-times"></i></button>
+                <div class="modal-icon">🎉</div>
+                <div class="modal-title">Exciting Offer!</div>
+                <div class="modal-text">Get 10% cashback on your first recharge using code CGPAY10. Limited time offer!</div>
+                <button class="btn btn-primary" onclick="closeModal('offersModal')">Got It!</button>
+            </div>
+        </div>
+
+        <!-- Payment Success Modal -->
+        <div class="modal" id="successModal" onclick="closeModal('successModal')">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="redirectToDashboard()"><i class="fas fa-times"></i></button>
+                <div class="modal-icon">✅</div>
+                <div class="modal-title">Payment Successful!</div>
+                <div class="modal-text" id="successText">Your payment has been processed successfully.</div>
+                <button class="btn btn-primary" onclick="redirectToDashboard()">Back to Dashboard</button>
+            </div>
+        </div>
+
+        <!-- Loading Modal -->
+        <div class="modal" id="loadingModal">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <div class="spinner"></div>
+                <div class="modal-title">Processing...</div>
+                <div class="modal-text">Please wait while we process your transaction</div>
+            </div>
+        </div>
+
+        <!-- Add Money Modal -->
+        <div class="modal" id="addmoneyModal" onclick="closeModal('addmoneyModal')">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeModal('addmoneyModal')"><i class="fas fa-times"></i></button>
+                <div class="modal-title">Add Money</div>
+                <div class="modal-text">Coming Soon! Add money to your CG Pay wallet</div>
+                <button class="btn btn-primary" onclick="closeModal('addmoneyModal')">Close</button>
+            </div>
+        </div>
+
+        <!-- Request Money Modal -->
+        <div class="modal" id="requestModal" onclick="closeModal('requestModal')">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeModal('requestModal')"><i class="fas fa-times"></i></button>
+                <div class="modal-title">Request Money</div>
+                <div class="modal-text">Coming Soon! Request money from your contacts</div>
+                <button class="btn btn-primary" onclick="closeModal('requestModal')">Close</button>
+            </div>
+        </div>
+
+        <!-- Notification Modal -->
+        <div class="modal" id="notificationModal" onclick="closeModal('notificationModal')">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeModal('notificationModal')"><i class="fas fa-times"></i></button>
+                <div class="modal-icon">🔔</div>
+                <div class="modal-title">Notifications</div>
+                <div class="modal-text">You have no new notifications at this moment.</div>
+                <button class="btn btn-primary" onclick="closeModal('notificationModal')">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
